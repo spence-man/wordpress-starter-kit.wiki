@@ -1,9 +1,9 @@
-# Wordpress Starter Kit
+## Wordpress Starter Kit
 
 Simple setup for WordPress local development testing.
 
 **Depedencies:** 
-[Homebrew](https://docs.brew.sh/Installation), [PHPUnit](https://phpunit.de/getting-started/phpunit-8.html), [PHP Codesniffer](https://github.com/squizlabs/PHP_CodeSniffer), [WP CLI](https://wp-cli.org/#installing), [XDebug](https://xdebug.org/docs/install), [Visual Studio Code](https://code.visualstudio.com/)
+[Homebrew](https://docs.brew.sh/Installation), [PHPUnit](https://phpunit.de/getting-started/phpunit-8.html), [PHP Codesniffer](https://github.com/squizlabs/PHP_CodeSniffer), [WP CLI](https://wp-cli.org/#installing), [XDebug](https://xdebug.org/docs/install), [Visual Studio Code](https://code.visualstudio.com/), [Bootstrap](https://getbootstrap.com/docs/4.3/getting-started/download/)
 
 [See Wiki](https://github.com/spence-man/wordpress-starter-kit/wiki/Dependencies) to install dependencies.
 
@@ -22,22 +22,47 @@ wp core install --url=http://localhost:8222/ --title=Wordpress-Dev --admin_user=
 chmod +x run.sh
 # Run PHP Server
 bash run.sh
+
+# or
+php -S localhost:8222 -t ./wordpress
 ```
 
+**PHPUnit & WordPress**
+```
+# Desired theme & plugin to test
+wp scaffold theme-tests wpstarterkit
+wp scaffold plugin-tests my-plugin
 
+# This will create a separate test db
+bash bin/install-wp-tests.sh wordpress_dev_test root '' 127.0.0.1:3306 latest
 
+# Config
+phpcs --config-set default_standard PSR2
+phpcs --config-set installed_paths ~/.composer/vendor/squizlabs/php_codesniffer/src/Standards/PSR2/ruleset.xml
 
+# Run tests
+phpunit
+```
+From WordPress CLI [handbook](https://make.wordpress.org/cli/handbook/plugin-unit-tests/)
 
+**Setup Complete!**
+***
 
+### Notes
 
+- `wp-content` directory is symlinked outside the wp core to project root
+- `wpstarterkit` theme enqueues bootstrap
+- `debug.log` is symlinked to project root
+-  visit `http://localhost:8222/phpinfo.php` for php info
+- `/etc/settings.json` contains some good defaults for Visual Studio Code
+- `/etc/themeunittestdata.wordpress.xml` contains seed data for theme testing (import using the WordPress importer)
 
+#### Helpful Snippets
 
-
-#### Misc
-
-Backup Database
-
-`wp db export wp-$(date +"%Y%m%d_%H%M%S").sql`
+- Backup Database: `wp db export wp-$(date +"%Y%m%d_%H%M%S").sql`
+- Export MySQL dump: `mysqldump -uroot wordpress_dev > dump.sql`
+- Import MySQL dump: `mysql -uroot wordpress_test < dump.sql`
+- Path to Mamp MySQl: `/Applications/MAMP/Library/bin/mysql -uroot -proot`
 
 #### Troubleshoot
 
