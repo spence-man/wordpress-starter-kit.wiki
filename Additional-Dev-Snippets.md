@@ -1,5 +1,7 @@
 **Changing Codesniffer defaults**
 ```
+phpcs --config-set default_standard PSR2
+phpcs --config-set installed_paths ~/.composer/vendor/squizlabs/php_codesniffer/src/Standards/PSR2/ruleset.xml
 phpcs --config-set show_progress 1
 phpcs --config-set colors 1
 phpcs --config-set show_warnings 0
