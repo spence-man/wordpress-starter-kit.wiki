@@ -6,6 +6,7 @@ sudo mv phpunit-7.5.phar /usr/local/bin/phpunit
 phpunit --version
 ```
 [wordpress phpunit](https://make.wordpress.org/core/handbook/testing/automated-testing/phpunit/)
+
 **WP-CLI**
 
 ```
