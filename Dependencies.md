@@ -1,10 +1,11 @@
 **PHP Unit**
 ```
-php -v
-cd ~
-composer global require phpunit/phpunit ^7
-phpunit -h
+wget https://phar.phpunit.de/phpunit-7.5.phar
+chmod +x phpunit-7.5.phar
+sudo mv phpunit-7.5.phar /usr/local/bin/phpunit
+phpunit --version
 ```
+[wordpress phpunit](https://make.wordpress.org/core/handbook/testing/automated-testing/phpunit/)
 **WP-CLI**
 
 ```
