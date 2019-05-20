@@ -8,6 +8,12 @@ mysqldump -uroot wordpress_dev > dump.sql
 mysql -uroot wordpress_test < dump.sql
 # Path to Mamp MySQL
 /Applications/MAMP/Library/bin/mysql -uroot -proot
+
+# Creating a Database
+CREATE DATABASE wordpress_dev_tests;
+GRANT ALL PRIVILEGES ON wordpress_dev_tests.* TO "root"@"localhost" IDENTIFIED BY "";
+FLUSH PRIVILEGES;
+EXIT;
 ```
 **Changing Codesniffer defaults**
 ```
@@ -40,12 +46,4 @@ _Replace php7.2.7 with your version (if different)_
 php -v
 open /Applications/MAMP/bin/php/php7.2.7/conf/php.ini -a Sublime\ Text
 open /Applications/MAMP/conf/php7.2.7/php.ini -a Sublime\ Text
-```
-
-**Creating a Database**
-```
-CREATE DATABASE wordpress_dev_tests;
-GRANT ALL PRIVILEGES ON wordpress_dev_tests.* TO "root"@"localhost" IDENTIFIED BY "";
-FLUSH PRIVILEGES;
-EXIT;
 ```
