@@ -12,6 +12,7 @@ Simple setup for WordPress local development testing.
 **Install Starter Package & Setup WordPress**
 
 ```
+git clone https://github.com/spence-man/wordpress-starter-kit
 cd /wordpress-starter-kit
 openssl rand -base64 12 >> dbpass.txt
 wp config create --dbname=wordpress_dev --dbuser=wordpress_user --dbhost=localhost:8222 --prompt=dbpass < dbpass.txt
