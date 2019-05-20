@@ -1,0 +1,7 @@
+- [WP_UnitTestCase factory classes](https://wordpress.stackexchange.com/questions/139128/where-can-i-find-documentation-for-the-wp-unittestcase-factory-classes)
+- [More Unit Test Case examples](https://gist.github.com/benlk/d1ac0240ec7c44abd393)
+- [WordPress integration testing](https://www.theaveragedev.com/four-wordpress-integration-testing-easy-pieces/)
+- [Creating your own test factories](https://codesymphony.co/creating-your-own-wordpress-unit-test-factories/)
+- [Factory Tests](https://pippinsplugins.com/unit-tests-for-wordpress-plugins-the-factory/)
+- [CircleCI & Unit Test](https://joemcgill.net/2017/02/setting-wordpress-tests-circleci-wp-cli/)
+- [Beginners guide to the WordPress Loop](https://blog.teamtreehouse.com/wordpress-loop-beginners-guide)
