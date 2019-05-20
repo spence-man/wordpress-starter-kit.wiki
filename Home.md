@@ -66,13 +66,10 @@ From WordPress CLI [handbook](https://make.wordpress.org/cli/handbook/plugin-uni
 - `/etc/themeunittestdata.wordpress.xml` contains seed data for theme testing (import using the WordPress importer)
 - `wordpress/wp-content/themes/wpstarterkit/test-sandbox` for manual testing
 
-
 #### Resources
 [Helpful Snippets](https://github.com/spence-man/wordpress-starter-kit/wiki/Additional-Dev-Snippets)
 
-
-
+[Unit Testing links & more]()
 #### Troubleshoot
-
 - [wp cli error connection](http://laurenpittenger.com/wpcli-error-establishing-database-connection-mamp/)
 - [can't connect to local MySQL server through socket](https://superuser.com/questions/1333504/brew-install-mysql5-7-cant-connect-to-local-mysql-server-through-socket)
