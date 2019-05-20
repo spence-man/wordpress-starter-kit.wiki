@@ -15,6 +15,18 @@ Simple setup for WordPress local development testing.
 git clone https://github.com/spence-man/wordpress-starter-kit
 cd /wordpress-starter-kit
 openssl rand -base64 12 >> dbpass.txt
+```
+**DB**
+```
+mysql -uroot -proot
+CREATE DATABASE wordpress_dev;
+GRANT ALL PRIVILEGES ON wordpress_dev.* TO “wordpress_user”@“localhost" IDENTIFIED BY "dbpass";
+FLUSH PRIVILEGES;
+EXIT;
+```
+**WordPress Init**
+```
+
 wp config create --dbname=wordpress_dev --dbuser=wordpress_user --dbhost=localhost:8222 --prompt=dbpass < dbpass.txt
 wp core install --url=http://localhost:8222/ --title=Wordpress-Dev --admin_user=wordpress-user --admin_password=password --admin_email=example@example.com
 
@@ -36,10 +48,6 @@ wp scaffold plugin-tests my-plugin
 # This will create a separate test db
 bash bin/install-wp-tests.sh wordpress_dev_test root '' 127.0.0.1:3306 latest
 
-# Config
-phpcs --config-set default_standard PSR2
-phpcs --config-set installed_paths ~/.composer/vendor/squizlabs/php_codesniffer/src/Standards/PSR2/ruleset.xml
-
 # Run tests
 phpunit
 ```
@@ -56,14 +64,17 @@ From WordPress CLI [handbook](https://make.wordpress.org/cli/handbook/plugin-uni
 -  visit `http://localhost:8222/phpinfo.php` for php info
 - `/etc/settings.json` contains some good defaults for Visual Studio Code
 - `/etc/themeunittestdata.wordpress.xml` contains seed data for theme testing (import using the WordPress importer)
+- `wordpress/wp-content/themes/wpstarterkit/test-sandbox` for manual testing
+
 
 #### Helpful Snippets
 
 - Backup Database: `wp db export wp-$(date +"%Y%m%d_%H%M%S").sql`
 - Export MySQL dump: `mysqldump -uroot wordpress_dev > dump.sql`
 - Import MySQL dump: `mysql -uroot wordpress_test < dump.sql`
-- Path to Mamp MySQl: `/Applications/MAMP/Library/bin/mysql -uroot -proot`
+- Path to Mamp MySQL: `/Applications/MAMP/Library/bin/mysql -uroot -proot`
 
 #### Troubleshoot
 
 - [wp cli error connection](http://laurenpittenger.com/wpcli-error-establishing-database-connection-mamp/)
+- [can't connect to local MySQL server through socket](https://superuser.com/questions/1333504/brew-install-mysql5-7-cant-connect-to-local-mysql-server-through-socket)
