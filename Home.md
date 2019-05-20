@@ -67,12 +67,10 @@ From WordPress CLI [handbook](https://make.wordpress.org/cli/handbook/plugin-uni
 - `wordpress/wp-content/themes/wpstarterkit/test-sandbox` for manual testing
 
 
-#### Helpful Snippets
+#### Resources
+[Helpful Snippets](https://github.com/spence-man/wordpress-starter-kit/wiki/Additional-Dev-Snippets)
 
-- Backup Database: `wp db export wp-$(date +"%Y%m%d_%H%M%S").sql`
-- Export MySQL dump: `mysqldump -uroot wordpress_dev > dump.sql`
-- Import MySQL dump: `mysql -uroot wordpress_test < dump.sql`
-- Path to Mamp MySQL: `/Applications/MAMP/Library/bin/mysql -uroot -proot`
+
 
 #### Troubleshoot
 
