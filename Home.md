@@ -9,18 +9,9 @@ Simple setup for WordPress local development testing.
 
 [See Wiki] to installing Dependencies
 
-**Brew & MySQL**
-```
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-brew install mysql
-```
-
-
-**Install MySQL and WordPress:**
+**Install Starter Package & Setup WordPress**
 
 ```
-
-
 cd /wordpress-starter-kit
 openssl rand -base64 12 >> dbpass.txt
 wp config create --dbname=wordpress_dev --dbuser=wordpress_user --dbhost=localhost:8222 --prompt=dbpass < dbpass.txt
