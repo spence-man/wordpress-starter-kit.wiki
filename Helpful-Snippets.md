@@ -1,3 +1,14 @@
+**Database**
+```
+# Backup Database
+wp db export wp-$(date +"%Y%m%d_%H%M%S").sql
+# Export MySQL dump
+mysqldump -uroot wordpress_dev > dump.sql
+# Import MySQL dump
+mysql -uroot wordpress_test < dump.sql
+# Path to Mamp MySQL
+/Applications/MAMP/Library/bin/mysql -uroot -proot
+```
 **Changing Codesniffer defaults**
 ```
 phpcs --config-set default_standard PSR2
