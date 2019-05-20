@@ -26,6 +26,8 @@ phpcs --config-set tab_width 4
 phpcs --config-show
 // ignore vendor directory & run all current dir files
 phpcs --ignore=vendor .
+// Show sniff codes in all reports
+phpcs -s [filename].php
 ```
 
 **Editing Xdebug in Mamp**
