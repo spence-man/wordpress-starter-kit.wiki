@@ -1,0 +1,38 @@
+**Changing Codesniffer defaults**
+```
+phpcs --config-set show_progress 1
+phpcs --config-set colors 1
+phpcs --config-set show_warnings 0
+phpcs --config-set tab_width 4
+phpcs --config-show
+// ignore vendor directory & run all current dir files
+phpcs --ignore=vendor .
+```
+
+**Editing Xdebug in Mamp**
+
+Copy this and paste in both MAMP ini files (don't ask me why there's two)
+```
+[xdebug]
+zend_extension="/Applications/MAMP/bin/php/php7.2.7/lib/php/extensions/no-debug-non-zts-20100525/xdebug.so"
+xdebug.remote_autostart=1
+xdebug.remote_enable=1
+xdebug.remote_host=localhost
+xdebug.remote_port=9000
+xdebug.remote_handler=dbgp
+```
+
+_Replace php7.2.7 with your version (if different)_
+```
+php -v
+open /Applications/MAMP/bin/php/php7.2.7/conf/php.ini -a Sublime\ Text
+open /Applications/MAMP/conf/php7.2.7/php.ini -a Sublime\ Text
+```
+
+**Creating a Database**
+```
+CREATE DATABASE wordpress_dev_tests;
+GRANT ALL PRIVILEGES ON wordpress_dev_tests.* TO "root"@"localhost" IDENTIFIED BY "";
+FLUSH PRIVILEGES;
+EXIT;
+```
