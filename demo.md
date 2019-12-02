@@ -2,12 +2,12 @@
 A WordPress theme used for local development.
 
 ## Installation
-This a WordPress theme based off a single site installation. Ensure you have the WordPress core installed before following through this setup. [Install WordPress](https://wordpress.org/support/article/how-to-install-wordpress/)
+This a WordPress theme based off a single site installation using WP CLI. Ensure you have the [WordPress](https://wordpress.org/support/article/how-to-install-wordpress/) core and [WP CLI](https://wp-cli.org/) installed before following through this setup.
 
 Once you have the core installation configured, setup this theme:
 
 ### Add calandra data
-      # WordPress Core 
+      # WordPress Core
       cd wordpress/
       wp site create --slug=calandra --title="Calandra Financial Group"
       cd wp-content/themes
